@@ -1,0 +1,19 @@
+{
+  "overview": "Badger battery plant management app with order tracking, production stages, inventory, warranty, and role-based access",
+  "features": [
+    "Order management with dealer/customer tracking",
+    "Production efficiency reporting",
+    "Inventory search and low-stock alerts",
+    "Role-based access control",
+    "Admin user management"
+  ],
+  "category": "productivity",
+  "tags": [
+    "manufacturing",
+    "inventory",
+    "production",
+    "battery",
+    "erp"
+  ],
+  "last_updated": "2026-06-17T17:13:05.884Z"
+}

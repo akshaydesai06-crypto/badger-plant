@@ -1,0 +1,441 @@
+type WarrantyStatus = 
+ variant {
+   active;
+   claimed;
+   expired;
+   resolved;
+ };
+type WarrantyRecord = 
+ record {
+   batteryModel: text;
+   dealerName: text;
+   id: WarrantyId;
+   purchaseDate: nat;
+   registeredAt: nat;
+   serialId: text;
+   status: WarrantyStatus;
+   warrantyMonths: nat;
+ };
+type WarrantyId = nat;
+type WarrantyClaim = 
+ record {
+   dateFiled: nat;
+   id: nat;
+   issueDescription: text;
+   resolutionNotes: opt text;
+   status: ClaimStatus;
+   warrantyId: WarrantyId;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   "principal": UserId;
+   role: Role;
+   updatedAt: Timestamp;
+ };
+type UserId = principal;
+type UpdateOrderStatusRequest = 
+ record {
+   id: OrderId;
+   status: OrderStatus;
+ };
+type Timestamp = nat;
+type SupplierId = nat;
+type Supplier = 
+ record {
+   contact: text;
+   id: SupplierId;
+   leadTimeDays: nat;
+   name: text;
+ };
+type StageKey = 
+ variant {
+   assembly;
+   bmsFitting;
+   cellIssue;
+   packing;
+   qcApproval;
+   spotWelding;
+   testing;
+ };
+type StageEntry = 
+ record {
+   completedAt: opt nat;
+   completedBy: opt principal;
+   notes: opt text;
+   stage: StageKey;
+ };
+type ShipmentId = nat;
+type Shipment = 
+ record {
+   carrier: text;
+   dispatchStatus: opt DispatchStatus;
+   dispatchedBy: UserId;
+   id: ShipmentId;
+   orderId: OrderId;
+   shippedDate: Timestamp;
+   trackingNumber: text;
+ };
+type SetRoleRequest = record {role: Role;};
+type SetDisplayNameRequest = record {displayName: text;};
+type SerialId = text;
+type Role = 
+ variant {
+   accountant;
+   admin;
+   dispatch;
+   production;
+   sales;
+ };
+type ProductionEfficiencyResponse = 
+ record {
+   entries: vec ProductionEfficiencyEntry;
+   totalUnits: nat;
+ };
+type ProductionEfficiencyRequest = 
+ record {
+   endDate: text;
+   startDate: text;
+ };
+type ProductionEfficiencyEntry = 
+ record {
+   date: text;
+   unitsCompleted: nat;
+ };
+type ProductionCompleteRequest = 
+ record {
+   hours: nat;
+   id: OrderId;
+   notes: text;
+ };
+type OrderWithShipment = 
+ record {
+   order: Order;
+   shipment: opt Shipment;
+ };
+type OrderVersionEntry = 
+ record {
+   changedAt: Timestamp;
+   changedBy: UserId;
+   changes: text;
+   version: text;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   inProduction;
+   pending;
+   shipped;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   advancePayment: float64;
+   balanceDue: float64;
+   batteryModelId: nat;
+   batteryType: text;
+   changeLog: vec OrderVersionEntry;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   customerName: text;
+   deliveryDate: Timestamp;
+   dispatchStatus: opt DispatchStatus;
+   gstPercent: float64;
+   id: OrderId;
+   productionHours: opt nat;
+   productionNotes: opt text;
+   quantity: nat;
+   status: OrderStatus;
+   totalAmount: float64;
+   unitPrice: float64;
+   updatedAt: Timestamp;
+   version: text;
+ };
+type LowStockAlert = 
+ record {
+   alertTime: Timestamp;
+   currentQuantity: nat;
+   itemName: text;
+   message: text;
+   threshold: nat;
+ };
+type InviteLinkEntry = 
+ record {
+   createdAt: Timestamp;
+   createdBy: principal;
+   role: Role;
+ };
+type InventoryTransaction = 
+ record {
+   batchId: nat;
+   delta: int;
+   id: nat;
+   performedAt: nat;
+   performedBy: principal;
+   reason: text;
+ };
+type InventoryItemType = 
+ variant {
+   bms;
+   casings;
+   cells;
+   chargers;
+   connectors;
+   nickelStrips;
+   wireStock;
+ };
+type InventoryBatch = 
+ record {
+   batchNumber: text;
+   id: nat;
+   itemType: InventoryItemType;
+   purchaseDate: nat;
+   quantity: nat;
+   reorderLevel: nat;
+   supplierName: text;
+   unitCost: float64;
+ };
+type EditOrderRequest = 
+ record {
+   batteryType: opt text;
+   customerName: opt text;
+   deliveryDate: opt Timestamp;
+   id: OrderId;
+   quantity: opt nat;
+ };
+type DispatchStatus = 
+ variant {
+   delivered;
+   dispatched;
+   packed;
+   ready;
+ };
+type CreateShipmentRequest = 
+ record {
+   carrier: text;
+   orderId: OrderId;
+   trackingNumber: text;
+ };
+type CreateOrderRequest = 
+ record {
+   advancePayment: float64;
+   batteryModelId: nat;
+   batteryType: text;
+   customerName: text;
+   deliveryDate: Timestamp;
+   gstPercent: float64;
+   quantity: nat;
+   unitPrice: float64;
+ };
+type CreateBatteryModelRequest = 
+ record {
+   basePrice: float64;
+   gstRate: float64;
+   name: text;
+ };
+type ClaimStatus = 
+ variant {
+   inProgress;
+   open;
+   rejected;
+   resolved;
+ };
+type ChatMessage = 
+ record {
+   author: UserId;
+   content: text;
+   createdAt: Timestamp;
+   id: nat;
+   orderId: OrderId;
+ };
+type BatteryUnit = 
+ record {
+   batteryModel: text;
+   createdAt: nat;
+   createdBy: principal;
+   orderId: nat;
+   serialId: SerialId;
+   stages: vec StageEntry;
+ };
+type BatteryModelId = nat;
+type BatteryModel = 
+ record {
+   basePrice: float64;
+   createdAt: nat;
+   gstRate: float64;
+   id: BatteryModelId;
+   name: text;
+   updatedAt: nat;
+ };
+service : {
+  __batteryModels: (ko: opt BatteryModelId, count: opt nat) ->
+   (vec record {
+          BatteryModelId;
+          BatteryModel;
+        }) query;
+  __batteryUnits: (ko: opt SerialId, count: opt nat) ->
+   (vec record {
+          SerialId;
+          BatteryUnit;
+        }) query;
+  __chatMessages: (io: opt nat, count: opt nat) -> (vec ChatMessage) query;
+  __inventoryBatches: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          InventoryBatch;
+        }) query;
+  __inventoryTransactions: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          InventoryTransaction;
+        }) query;
+  __inviteLinkRoles: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          InviteLinkEntry;
+        }) query;
+  __lowStockAlertPhone: () -> (reserved) query;
+  __lowStockAlerts: (io: opt nat, count: opt nat) ->
+   (vec LowStockAlert) query;
+  __nextBatteryModelId: () -> (reserved) query;
+  __nextChatId: () -> (reserved) query;
+  __nextClaimId: () -> (reserved) query;
+  __nextInventoryId: () -> (reserved) query;
+  __nextOrderId: () -> (reserved) query;
+  __nextShipmentId: () -> (reserved) query;
+  __nextSupplierId: () -> (reserved) query;
+  __nextTransactionId: () -> (reserved) query;
+  __nextWarrantyId: () -> (reserved) query;
+  __orders: (ko: opt OrderId, count: opt nat) ->
+   (vec record {
+          OrderId;
+          Order;
+        }) query;
+  __shipments: (ko: opt OrderId, count: opt nat) ->
+   (vec record {
+          OrderId;
+          Shipment;
+        }) query;
+  __suppliers: (ko: opt SupplierId, count: opt nat) ->
+   (vec record {
+          SupplierId;
+          Supplier;
+        }) query;
+  __users: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          UserProfile;
+        }) query;
+  __warrantyClaims: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          WarrantyClaim;
+        }) query;
+  __warrantyRecords: (ko: opt WarrantyId, count: opt nat) ->
+   (vec record {
+          WarrantyId;
+          WarrantyRecord;
+        }) query;
+  addChatMessage: (orderId: OrderId, content: text) -> (ChatMessage);
+  adjustInventory: (batchId: nat, delta: int, reason: text) ->
+   (opt InventoryBatch);
+  assignRole: (targetPrincipal: principal, role: Role) -> (UserProfile);
+  completeProduction: (req: ProductionCompleteRequest) -> (Order);
+  createBatteryModel: (req: CreateBatteryModelRequest) -> (BatteryModel);
+  createBatteryUnit: (serialId: text, orderId: nat, batteryModel: text) ->
+   (opt BatteryUnit);
+  createInventoryBatch: (itemType: InventoryItemType, batchNumber: text,
+   quantity: nat, reorderLevel: nat, supplierName: text, unitCost: float64,
+   purchaseDate: nat) -> (InventoryBatch);
+  createOrder: (req: CreateOrderRequest) -> (Order);
+  createShipment: (req: CreateShipmentRequest) -> (Shipment);
+  createSupplier: (name: text, contact: text, leadTimeDays: nat) ->
+   (Supplier);
+  deleteBatteryModel: (id: BatteryModelId) -> (bool);
+  exportOrders: () -> (vec Order) query;
+  fileClaim: (warrantyId: WarrantyId, issueDescription: text) ->
+   (WarrantyClaim);
+  generateInviteLink: (role: Role) -> (text);
+  getAdminStats: () ->
+   (record {
+      byRole:
+       record {
+         accountant: nat;
+         admin: nat;
+         dispatch: nat;
+         production: nat;
+         sales: nat;
+       };
+      totalUsers: nat;
+    }) query;
+  getBatteryModel: (id: BatteryModelId) -> (opt BatteryModel) query;
+  getBatteryUnit: (serialId: text) -> (opt BatteryUnit) query;
+  getFinancialSummary: () ->
+   (record {
+      ordersByStatus:
+       record {
+         completed: nat;
+         inProduction: nat;
+         pending: nat;
+         shipped: nat;
+       };
+      totalAdvanceReceived: float64;
+      totalBalanceDue: float64;
+      totalGstCollected: float64;
+      totalOrders: nat;
+      totalRevenue: float64;
+    }) query;
+  getInventoryTransactions: (batchId: nat) ->
+   (vec InventoryTransaction) query;
+  getLowStockAlertPhone: () -> (text) query;
+  getLowStockAlerts: () -> (vec LowStockAlert) query;
+  getLowStockBatches: () -> (vec InventoryBatch) query;
+  getOrder: (id: OrderId) -> (opt OrderWithShipment) query;
+  getOrderChat: (orderId: OrderId) -> (vec ChatMessage) query;
+  getProductionEfficiencyReport: (request: ProductionEfficiencyRequest) ->
+   (ProductionEfficiencyResponse);
+  getStageLog: (serialId: text) -> (vec StageEntry) query;
+  getUser: () -> (opt UserProfile) query;
+  getWarranty: (id: WarrantyId) -> (opt WarrantyRecord) query;
+  getWarrantyBySerial: (serialId: text) -> (opt WarrantyRecord) query;
+  importOrders: (items: vec CreateOrderRequest) -> (vec Order);
+  listAllClaims: () -> (vec WarrantyClaim) query;
+  listBatteryModels: () -> (vec BatteryModel) query;
+  listBatteryUnitsByOrder: (orderId: nat) -> (vec BatteryUnit) query;
+  listClaimsByWarranty: (warrantyId: WarrantyId) -> (vec WarrantyClaim) query;
+  listInventoryBatches: () -> (vec InventoryBatch) query;
+  listInviteLinks: () ->
+   (vec
+     record {
+       code: text;
+       createdAt: Timestamp;
+       createdBy: principal;
+       role: Role;
+     }) query;
+  listOrders: () -> (vec Order) query;
+  listOrdersForAccountant: () -> (vec Order) query;
+  listShipments: () -> (vec Shipment) query;
+  listSuppliers: () -> (vec Supplier) query;
+  listUsers: () -> (vec UserProfile) query;
+  listWarranties: () -> (vec WarrantyRecord) query;
+  markOrderPaid: (orderId: OrderId, advancePayment: float64) -> (opt Order);
+  markStageComplete: (serialId: text, stage: StageKey, notes: opt text) ->
+   (opt BatteryUnit);
+  registerWarranty: (serialId: text, batteryModel: text, purchaseDate: 
+   nat, dealerName: text, warrantyMonths: nat) -> (WarrantyRecord);
+  searchInventoryBatches: (searchTerm: text, status: opt text, startDate:
+   opt nat, endDate: opt nat) -> (vec InventoryBatch) query;
+  searchOrders: (searchQuery: text, status: opt text, startDate: opt nat,
+   endDate: opt nat) -> (vec Order) query;
+  setDisplayName: (req: SetDisplayNameRequest) -> (UserProfile);
+  setLowStockAlertPhone: (phone: text) -> ();
+  setRole: (req: SetRoleRequest) -> (UserProfile);
+  updateBatteryModel: (id: BatteryModelId, name: opt text, basePrice:
+   opt float64, gstRate: opt float64) -> (opt BatteryModel);
+  updateClaim: (claimId: nat, status: ClaimStatus, resolutionNotes:
+   opt text) -> (opt WarrantyClaim);
+  updateOrder: (req: EditOrderRequest) -> (Order);
+  updateOrderStatus: (req: UpdateOrderStatusRequest) -> (Order);
+  updateWarrantyStatus: (id: WarrantyId, status: WarrantyStatus) ->
+   (opt WarrantyRecord);
+}

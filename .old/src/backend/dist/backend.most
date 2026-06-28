@@ -1,0 +1,921 @@
+// Version: 4.0.0
+type BatteryModelId__556777178 = Nat;
+type BatteryModel__715316366 =
+  {
+    basePrice : Float;
+    createdAt : Nat;
+    gstRate : Float;
+    id : Nat;
+    name : Text;
+    updatedAt : Nat
+  };
+type BatteryModel__86340161 =
+  {
+    basePrice : Float;
+    createdAt : Nat;
+    gstRate : Float;
+    id : Nat;
+    name : Text;
+    updatedAt : Nat
+  };
+type BatteryModel__943950670 =
+  {
+    basePrice : Float;
+    createdAt : Nat;
+    gstRate : Float;
+    id : BatteryModelId__556777178;
+    name : Text;
+    updatedAt : Nat
+  };
+type BatteryUnit__237817477 =
+  {
+    batteryModel : Text;
+    createdAt : Nat;
+    createdBy : Principal;
+    orderId : Nat;
+    serialId : Text;
+    stages : [StageEntry__917220119]
+  };
+type BatteryUnit__282924282 =
+  {
+    batteryModel : Text;
+    createdAt : Nat;
+    createdBy : Principal;
+    orderId : Nat;
+    serialId : SerialId__725042425;
+    stages : [StageEntry__852464519]
+  };
+type BatteryUnit__510512169 =
+  {
+    batteryModel : Text;
+    createdAt : Nat;
+    createdBy : Principal;
+    orderId : Nat;
+    serialId : Text;
+    stages : [StageEntry__240906162]
+  };
+type ChatMessage__1017007539 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type ChatMessage__157995552 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type ChatMessage__322692973 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type ChatMessage__789414189 =
+  {
+    author : UserId__158757552;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    orderId : OrderId__197865225
+  };
+type ChatMessage__960606000 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type ClaimStatus__1025699546 = {#inProgress; #open; #rejected; #resolved};
+type ClaimStatus__554780007 = {#inProgress; #open; #rejected; #resolved};
+type ClaimStatus__78024229 = {#inProgress; #open; #rejected; #resolved};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type DispatchStatus__1000350180 = {#delivered; #dispatched; #packed; #ready};
+type DispatchStatus__1068946285 = {#delivered; #dispatched; #packed; #ready};
+type DispatchStatus__578228087 = {#delivered; #dispatched; #packed; #ready};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type InventoryBatch__1022194201 =
+  {
+    batchNumber : Text;
+    id : Nat;
+    itemType : InventoryItemType__614174687;
+    purchaseDate : Nat;
+    quantity : Nat;
+    reorderLevel : Nat;
+    supplierName : Text;
+    unitCost : Float
+  };
+type InventoryBatch__154859957 =
+  {
+    batchNumber : Text;
+    id : Nat;
+    itemType : InventoryItemType__1046332709;
+    purchaseDate : Nat;
+    quantity : Nat;
+    reorderLevel : Nat;
+    supplierName : Text;
+    unitCost : Float
+  };
+type InventoryBatch__953432808 =
+  {
+    batchNumber : Text;
+    id : Nat;
+    itemType : InventoryItemType__821424777;
+    purchaseDate : Nat;
+    quantity : Nat;
+    reorderLevel : Nat;
+    supplierName : Text;
+    unitCost : Float
+  };
+type InventoryItemType__1046332709 =
+  {#bms; #casings; #cells; #chargers; #connectors; #nickelStrips; #wireStock};
+type InventoryItemType__614174687 =
+  {#bms; #casings; #cells; #chargers; #connectors; #nickelStrips; #wireStock};
+type InventoryItemType__821424777 =
+  {#bms; #casings; #cells; #chargers; #connectors; #nickelStrips; #wireStock};
+type InventoryTransaction__297531290 =
+  {
+    batchId : Nat;
+    delta : Int;
+    id : Nat;
+    performedAt : Nat;
+    performedBy : Principal;
+    reason : Text
+  };
+type InventoryTransaction__431445463 =
+  {
+    batchId : Nat;
+    delta : Int;
+    id : Nat;
+    performedAt : Nat;
+    performedBy : Principal;
+    reason : Text
+  };
+type InventoryTransaction__513166684 =
+  {
+    batchId : Nat;
+    delta : Int;
+    id : Nat;
+    performedAt : Nat;
+    performedBy : Principal;
+    reason : Text
+  };
+type InviteLinkEntry__1041401930 =
+  {
+    createdAt : Nat;
+    createdBy : Principal;
+    role : {#accountant; #admin; #dispatch; #production; #sales}
+  };
+type InviteLinkEntry__812621399 =
+  {
+    createdAt : Nat;
+    createdBy : Principal;
+    role : {#accountant; #admin; #dispatch; #production; #sales}
+  };
+type InviteLinkEntry__836986002 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    role : Role__300349085
+  };
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type LowStockAlert__1027969504 =
+  {
+    alertTime : Timestamp__301639476;
+    currentQuantity : Nat;
+    itemName : Text;
+    message : Text;
+    threshold : Nat
+  };
+type LowStockAlert__1053972759 =
+  {
+    alertTime : Nat;
+    currentQuantity : Nat;
+    itemName : Text;
+    message : Text;
+    threshold : Nat
+  };
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__134658700 =
+  {
+    chatMessages : List__560604548<NewChatMessage__658531046>;
+    nextChatId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, NewOrder__951549537>;
+    shipments : Map__222667396<Nat, NewShipment__405875308>;
+    users : Map__222667396<Principal, NewUserProfile__649725897>
+  };
+type NewActor__240607390 = OldActor__610635277;
+type NewActor__769123343 = OldActor__802731914;
+type NewActor__860445620 =
+  {
+    batteryModels : Map__222667396<Nat, BatteryModel__86340161>;
+    batteryUnits : Map__222667396<Text, BatteryUnit__510512169>;
+    chatMessages : List__560604548<ChatMessage__960606000>;
+    inventoryBatches : Map__222667396<Nat, InventoryBatch__154859957>;
+    inventoryTransactions :
+      Map__222667396<Nat, InventoryTransaction__431445463>;
+    inviteLinkRoles : Map__222667396<Text, InviteLinkEntry__812621399>;
+    lowStockAlertPhone : {var value : Text};
+    lowStockAlerts : List__560604548<LowStockAlert__1053972759>;
+    nextBatteryModelId : {var value : Nat};
+    nextChatId : {var value : Nat};
+    nextClaimId : {var value : Nat};
+    nextInventoryId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    nextSupplierId : {var value : Nat};
+    nextTransactionId : {var value : Nat};
+    nextWarrantyId : {var value : Nat};
+    orders : Map__222667396<Nat, Order__940087578>;
+    shipments : Map__222667396<Nat, Shipment__24825353>;
+    suppliers : Map__222667396<Nat, Supplier__665901761>;
+    users : Map__222667396<Principal, UserProfile__525071051>;
+    warrantyClaims : Map__222667396<Nat, WarrantyClaim__1037862453>;
+    warrantyRecords : Map__222667396<Nat, WarrantyRecord__39159707>
+  };
+type NewActor__863995811 =
+  {
+    batteryModels : Map__222667396<Nat, BatteryModel__715316366>;
+    batteryUnits : Map__222667396<Text, BatteryUnit__237817477>;
+    chatMessages : List__560604548<ChatMessage__322692973>;
+    inventoryBatches : Map__222667396<Nat, InventoryBatch__953432808>;
+    inventoryTransactions :
+      Map__222667396<Nat, InventoryTransaction__297531290>;
+    inviteLinkRoles : Map__222667396<Text, InviteLinkEntry__1041401930>;
+    nextBatteryModelId : {var value : Nat};
+    nextChatId : {var value : Nat};
+    nextClaimId : {var value : Nat};
+    nextInventoryId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    nextSupplierId : {var value : Nat};
+    nextTransactionId : {var value : Nat};
+    nextWarrantyId : {var value : Nat};
+    orders : Map__222667396<Nat, NewOrder__620735076>;
+    shipments : Map__222667396<Nat, NewShipment__462011324>;
+    suppliers : Map__222667396<Nat, Supplier__801497015>;
+    users : Map__222667396<Principal, NewUserProfile__902484872>;
+    warrantyClaims : Map__222667396<Nat, WarrantyClaim__905506009>;
+    warrantyRecords : Map__222667396<Nat, WarrantyRecord__308796036>
+  };
+type NewActor__988480191 =
+  {
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, Order__1065470879>;
+    shipments : Map__222667396<Nat, Shipment__991367739>;
+    users : Map__222667396<Principal, UserProfile__480952784>
+  };
+type NewChatMessage__658531046 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type NewOrderVersionEntry__261188986 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type NewOrderVersionEntry__378144505 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type NewOrder__620735076 =
+  {
+    advancePayment : Float;
+    balanceDue : Float;
+    batteryModelId : Nat;
+    batteryType : Text;
+    changeLog : [NewOrderVersionEntry__378144505];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    dispatchStatus : ?DispatchStatus__1000350180;
+    gstPercent : Float;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    totalAmount : Float;
+    unitPrice : Float;
+    updatedAt : Nat;
+    version : Text
+  };
+type NewOrder__951549537 =
+  {
+    batteryType : Text;
+    changeLog : [NewOrderVersionEntry__261188986];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat;
+    version : Text
+  };
+type NewShipment__405875308 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type NewShipment__462011324 =
+  {
+    carrier : Text;
+    dispatchStatus : ?DispatchStatus__1000350180;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type NewUserProfile__649725897 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type NewUserProfile__902484872 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#accountant; #admin; #dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__1024764302 =
+  {
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, OldOrder__447675025>;
+    shipments : Map__222667396<Nat, OldShipment__409756358>;
+    users : Map__222667396<Principal, OldUserProfile__882098897>
+  };
+type OldActor__229361877 = {};
+type OldActor__550397131 =
+  {
+    batteryModels : Map__222667396<Nat, BatteryModel__86340161>;
+    batteryUnits : Map__222667396<Text, BatteryUnit__510512169>;
+    chatMessages : List__560604548<ChatMessage__960606000>;
+    inventoryBatches : Map__222667396<Nat, InventoryBatch__154859957>;
+    inventoryTransactions :
+      Map__222667396<Nat, InventoryTransaction__431445463>;
+    inviteLinkRoles : Map__222667396<Text, InviteLinkEntry__812621399>;
+    nextBatteryModelId : {var value : Nat};
+    nextChatId : {var value : Nat};
+    nextClaimId : {var value : Nat};
+    nextInventoryId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    nextSupplierId : {var value : Nat};
+    nextTransactionId : {var value : Nat};
+    nextWarrantyId : {var value : Nat};
+    orders : Map__222667396<Nat, Order__940087578>;
+    shipments : Map__222667396<Nat, Shipment__24825353>;
+    suppliers : Map__222667396<Nat, Supplier__665901761>;
+    users : Map__222667396<Principal, UserProfile__525071051>;
+    warrantyClaims : Map__222667396<Nat, WarrantyClaim__1037862453>;
+    warrantyRecords : Map__222667396<Nat, WarrantyRecord__39159707>
+  };
+type OldActor__610635277 =
+  {
+    chatMessages : List__560604548<ChatMessage__1017007539>;
+    nextChatId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, Order__76212888>;
+    shipments : Map__222667396<Nat, Shipment__395358212>;
+    users : Map__222667396<Principal, UserProfile__875691033>
+  };
+type OldActor__802731914 =
+  {
+    chatMessages : List__560604548<ChatMessage__157995552>;
+    nextChatId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, Order__274212608>;
+    shipments : Map__222667396<Nat, Shipment__937706716>;
+    users : Map__222667396<Principal, UserProfile__753978367>
+  };
+type OldActor__891895081 =
+  {
+    chatMessages : List__560604548<OldChatMessage__253736566>;
+    nextChatId : {var value : Nat};
+    nextOrderId : {var value : Nat};
+    nextShipmentId : {var value : Nat};
+    orders : Map__222667396<Nat, OldOrder__104467168>;
+    shipments : Map__222667396<Nat, OldShipment__518670157>;
+    users : Map__222667396<Principal, OldUserProfile__544595524>
+  };
+type OldChatMessage__253736566 =
+  {
+    author : Principal;
+    content : Text;
+    createdAt : Nat;
+    id : Nat;
+    orderId : Nat
+  };
+type OldOrderVersionEntry__253610074 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type OldOrder__104467168 =
+  {
+    batteryType : Text;
+    changeLog : [OldOrderVersionEntry__253610074];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat;
+    version : Text
+  };
+type OldOrder__447675025 =
+  {
+    batteryType : Text;
+    createdAt : Nat;
+    createdBy : Principal;
+    deliveryDate : Nat;
+    id : Nat;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat
+  };
+type OldShipment__409756358 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type OldShipment__518670157 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type OldUserProfile__544595524 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type OldUserProfile__882098897 =
+  {
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type OrderId__197865225 = Nat;
+type OrderStatus__393009242 = {#completed; #inProduction; #pending; #shipped};
+type OrderVersionEntry__322110123 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type OrderVersionEntry__626422874 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type OrderVersionEntry__741267311 =
+  {
+    changedAt : Timestamp__301639476;
+    changedBy : UserId__158757552;
+    changes : Text;
+    version : Text
+  };
+type OrderVersionEntry__765266859 =
+  {changedAt : Nat; changedBy : Principal; changes : Text; version : Text};
+type Order__1065470879 =
+  {
+    batteryType : Text;
+    createdAt : Nat;
+    createdBy : Principal;
+    deliveryDate : Nat;
+    id : Nat;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat
+  };
+type Order__141779993 =
+  {
+    advancePayment : Float;
+    balanceDue : Float;
+    batteryModelId : Nat;
+    batteryType : Text;
+    changeLog : [OrderVersionEntry__741267311];
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    customerName : Text;
+    deliveryDate : Timestamp__301639476;
+    dispatchStatus : ?DispatchStatus__1068946285;
+    gstPercent : Float;
+    id : OrderId__197865225;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : OrderStatus__393009242;
+    totalAmount : Float;
+    unitPrice : Float;
+    updatedAt : Timestamp__301639476;
+    version : Text
+  };
+type Order__274212608 =
+  {
+    batteryType : Text;
+    changeLog : [OrderVersionEntry__765266859];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat;
+    version : Text
+  };
+type Order__76212888 =
+  {
+    batteryType : Text;
+    changeLog : [OrderVersionEntry__322110123];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    updatedAt : Nat;
+    version : Text
+  };
+type Order__940087578 =
+  {
+    advancePayment : Float;
+    balanceDue : Float;
+    batteryModelId : Nat;
+    batteryType : Text;
+    changeLog : [OrderVersionEntry__626422874];
+    createdAt : Nat;
+    createdBy : Principal;
+    customerName : Text;
+    deliveryDate : Nat;
+    dispatchStatus : ?DispatchStatus__578228087;
+    gstPercent : Float;
+    id : Nat;
+    productionHours : ?Nat;
+    productionNotes : ?Text;
+    quantity : Nat;
+    status : {#completed; #inProduction; #pending; #shipped};
+    totalAmount : Float;
+    unitPrice : Float;
+    updatedAt : Nat;
+    version : Text
+  };
+type Role__300349085 = {#accountant; #admin; #dispatch; #production; #sales};
+type SerialId__725042425 = Text;
+type ShipmentId__581178527 = Nat;
+type Shipment__1023272023 =
+  {
+    carrier : Text;
+    dispatchStatus : ?DispatchStatus__1068946285;
+    dispatchedBy : UserId__158757552;
+    id : ShipmentId__581178527;
+    orderId : OrderId__197865225;
+    shippedDate : Timestamp__301639476;
+    trackingNumber : Text
+  };
+type Shipment__24825353 =
+  {
+    carrier : Text;
+    dispatchStatus : ?DispatchStatus__578228087;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type Shipment__395358212 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type Shipment__937706716 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type Shipment__991367739 =
+  {
+    carrier : Text;
+    dispatchedBy : Principal;
+    id : Nat;
+    orderId : Nat;
+    shippedDate : Nat;
+    trackingNumber : Text
+  };
+type StageEntry__240906162 =
+  {
+    completedAt : ?Nat;
+    completedBy : ?Principal;
+    notes : ?Text;
+    stage : StageKey__870918631
+  };
+type StageEntry__852464519 =
+  {
+    completedAt : ?Nat;
+    completedBy : ?Principal;
+    notes : ?Text;
+    stage : StageKey__219309631
+  };
+type StageEntry__917220119 =
+  {
+    completedAt : ?Nat;
+    completedBy : ?Principal;
+    notes : ?Text;
+    stage : StageKey__966843322
+  };
+type StageKey__219309631 =
+  {
+    #assembly;
+    #bmsFitting;
+    #cellIssue;
+    #packing;
+    #qcApproval;
+    #spotWelding;
+    #testing
+  };
+type StageKey__870918631 =
+  {
+    #assembly;
+    #bmsFitting;
+    #cellIssue;
+    #packing;
+    #qcApproval;
+    #spotWelding;
+    #testing
+  };
+type StageKey__966843322 =
+  {
+    #assembly;
+    #bmsFitting;
+    #cellIssue;
+    #packing;
+    #qcApproval;
+    #spotWelding;
+    #testing
+  };
+type SupplierId__927296573 = Nat;
+type Supplier__31340649 =
+  {
+    contact : Text;
+    id : SupplierId__927296573;
+    leadTimeDays : Nat;
+    name : Text
+  };
+type Supplier__665901761 =
+  {contact : Text; id : Nat; leadTimeDays : Nat; name : Text};
+type Supplier__801497015 =
+  {contact : Text; id : Nat; leadTimeDays : Nat; name : Text};
+type Timestamp__301639476 = Nat;
+type UserId__158757552 = Principal;
+type UserProfile__277265826 =
+  {
+    displayName : Text;
+    principal : UserId__158757552;
+    role : Role__300349085;
+    updatedAt : Timestamp__301639476
+  };
+type UserProfile__480952784 =
+  {
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type UserProfile__525071051 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#accountant; #admin; #dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type UserProfile__753978367 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type UserProfile__875691033 =
+  {
+    displayName : Text;
+    principal : Principal;
+    role : {#dispatch; #production; #sales};
+    updatedAt : Nat
+  };
+type WarrantyClaim__1037862453 =
+  {
+    dateFiled : Nat;
+    id : Nat;
+    issueDescription : Text;
+    resolutionNotes : ?Text;
+    status : ClaimStatus__554780007;
+    warrantyId : Nat
+  };
+type WarrantyClaim__1056264565 =
+  {
+    dateFiled : Nat;
+    id : Nat;
+    issueDescription : Text;
+    resolutionNotes : ?Text;
+    status : ClaimStatus__78024229;
+    warrantyId : WarrantyId__843170664
+  };
+type WarrantyClaim__905506009 =
+  {
+    dateFiled : Nat;
+    id : Nat;
+    issueDescription : Text;
+    resolutionNotes : ?Text;
+    status : ClaimStatus__1025699546;
+    warrantyId : Nat
+  };
+type WarrantyId__843170664 = Nat;
+type WarrantyRecord__308796036 =
+  {
+    batteryModel : Text;
+    dealerName : Text;
+    id : Nat;
+    purchaseDate : Nat;
+    registeredAt : Nat;
+    serialId : Text;
+    status : WarrantyStatus__246061729;
+    warrantyMonths : Nat
+  };
+type WarrantyRecord__39159707 =
+  {
+    batteryModel : Text;
+    dealerName : Text;
+    id : Nat;
+    purchaseDate : Nat;
+    registeredAt : Nat;
+    serialId : Text;
+    status : WarrantyStatus__289053146;
+    warrantyMonths : Nat
+  };
+type WarrantyRecord__606534734 =
+  {
+    batteryModel : Text;
+    dealerName : Text;
+    id : WarrantyId__843170664;
+    purchaseDate : Nat;
+    registeredAt : Nat;
+    serialId : Text;
+    status : WarrantyStatus__31976019;
+    warrantyMonths : Nat
+  };
+type WarrantyStatus__246061729 = {#active; #claimed; #expired; #resolved};
+type WarrantyStatus__289053146 = {#active; #claimed; #expired; #resolved};
+type WarrantyStatus__31976019 = {#active; #claimed; #expired; #resolved};
+{
+  "20250614_000000_Init" : (old : OldActor__229361877) -> NewActor__988480191;
+  "20250616_000000_AddOrderFields" :
+    (old : OldActor__1024764302) -> NewActor__134658700;
+  "20260617_000000_AddNewModules" :
+    (old : OldActor__802731914) -> NewActor__769123343;
+  "20260617_100000_AddInviteLinks" :
+    (old : OldActor__610635277) -> NewActor__240607390;
+  "20260617_200000_FullNewModules" :
+    (old : OldActor__891895081) -> NewActor__863995811;
+  "20260617_210000_AddAlertFields" :
+    (old : OldActor__550397131) -> NewActor__860445620
+}
+actor  {
+  stable batteryModels :
+    {
+      var root :
+        Node__1000929467<BatteryModelId__556777178, BatteryModel__943950670>;
+      var size : Nat__1040412405
+    };
+  stable batteryUnits :
+    {
+      var root : Node__1000929467<SerialId__725042425, BatteryUnit__282924282>;
+      var size : Nat__1040412405
+    };
+  stable chatMessages :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?ChatMessage__789414189]];
+      var elementIndex : Nat__1040412405
+    };
+  stable inventoryBatches :
+    {
+      var root : Node__1000929467<Nat, InventoryBatch__1022194201>;
+      var size : Nat__1040412405
+    };
+  stable inventoryTransactions :
+    {
+      var root : Node__1000929467<Nat, InventoryTransaction__513166684>;
+      var size : Nat__1040412405
+    };
+  stable inviteLinkRoles :
+    {
+      var root : Node__1000929467<Text, InviteLinkEntry__836986002>;
+      var size : Nat__1040412405
+    };
+  stable lowStockAlertPhone : {var value : Text};
+  stable lowStockAlerts :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?LowStockAlert__1027969504]];
+      var elementIndex : Nat__1040412405
+    };
+  stable nextBatteryModelId : {var value : Nat};
+  stable nextChatId : {var value : Nat};
+  stable nextClaimId : {var value : Nat};
+  stable nextInventoryId : {var value : Nat};
+  stable nextOrderId : {var value : Nat};
+  stable nextShipmentId : {var value : Nat};
+  stable nextSupplierId : {var value : Nat};
+  stable nextTransactionId : {var value : Nat};
+  stable nextWarrantyId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__1000929467<OrderId__197865225, Order__141779993>;
+      var size : Nat__1040412405
+    };
+  stable shipments :
+    {
+      var root : Node__1000929467<OrderId__197865225, Shipment__1023272023>;
+      var size : Nat__1040412405
+    };
+  stable suppliers :
+    {
+      var root : Node__1000929467<SupplierId__927296573, Supplier__31340649>;
+      var size : Nat__1040412405
+    };
+  stable users :
+    {
+      var root : Node__1000929467<Principal, UserProfile__277265826>;
+      var size : Nat__1040412405
+    };
+  stable warrantyClaims :
+    {
+      var root : Node__1000929467<Nat, WarrantyClaim__1056264565>;
+      var size : Nat__1040412405
+    };
+  stable warrantyRecords :
+    {
+      var root :
+        Node__1000929467<WarrantyId__843170664, WarrantyRecord__606534734>;
+      var size : Nat__1040412405
+    }
+};
